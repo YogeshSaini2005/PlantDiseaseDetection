@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plant Disease Prediction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Plant Disease Prediction</h1>
+    <p>Upload a photo of a plant leaf to detect the disease.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <label id="drop" class="drop" for="file">
+        <img id="preview" alt="Leaf preview" hidden>
+        <div id="hint">
+          <strong>Click to choose</strong> or drag a leaf photo here
+          <small>JPG, PNG or WEBP, up to 8 MB</small>
+        </div>
+      </label>
+      <input id="file" type="file" accept="image/*" hidden>
+      <button id="go" disabled>Predict disease</button>
+      <p id="error" class="error" hidden></p>
+    </section>
+
+    <section id="result" class="card" hidden>
+      <p class="crop" id="crop"></p>
+      <h2 id="disease"></h2>
+      <p class="conf">Confidence: <b id="conf"></b></p>
+      <div class="bar"><span id="barfill"></span></div>
+      <p id="warn" class="warn" hidden>The model is not very sure. Try a clearer, close-up photo of a single leaf.</p>
+      <h3>Suggested action</h3>
+      <p id="advice"></p>
+      <h3>Other possibilities</h3>
+      <ul id="top3"></ul>
+    </section>
+  </main>
+
+  <footer>Made by Yogesh Saini &middot; Reg. No. 12529474<br>
+    For guidance only. Please consult an agriculture expert before using any pesticide.</footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
